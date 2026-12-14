@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "NotificationHub.Api\\NotificationHub.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "NotificationHub.EmailWorker\\NotificationHub.EmailWorker.csproj",
+        "Action": "Start",
+        "DebugTarget": "NotificationHub.EmailWorker"
+      }
+    ]
+  }
+]

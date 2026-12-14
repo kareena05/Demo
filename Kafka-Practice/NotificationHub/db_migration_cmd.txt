@@ -1,0 +1,9 @@
+PS D:\Git Projects\Kareena-Git\Kafka-Practice\NotificationHub> dotnet ef migrations add InitialNotification `
+  --project .\NotificationHub.Infrastructure\NotificationHub.Infrastructure.csproj `
+   --startup-project .\NotificationHub.Api\NotificationHub.Api.csproj
+
+run above cmd from terminal
+
+dotnet ef database update `
+  --project .\NotificationHub.Infrastructure\NotificationHub.Infrastructure.csproj `
+  --startup-project .\NotificationHub.Api\NotificationHub.Api.csproj

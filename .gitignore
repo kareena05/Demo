@@ -4,3 +4,13 @@ Node/Ecommerce_Dashboard/Backend/node_modules/
 
 Angular/blog/node_modules
 PM2-practice/P1/node_modules
+/ERPNext-Timesheet-Automation/browser-data
+/Kafka-Practice/RideStream/RideStream.RideWorker/bin
+/Kafka-Practice/RideStream/RideStream.LocationWorker/bin
+/Kafka-Practice/RideStream/RideStream.Application/obj
+/Kafka-Practice/RideStream/RideStream.Domain/bin
+/Kafka-Practice/RideStream/RideStream.Api/obj
+/Kafka-Practice/RideStream/RideStream.Api/bin
+**/bin
+**/obj
+**/.vs

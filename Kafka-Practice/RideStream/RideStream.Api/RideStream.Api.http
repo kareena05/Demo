@@ -1,0 +1,6 @@
+@RideStream.Api_HostAddress = http://localhost:5028
+
+GET {{RideStream.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
