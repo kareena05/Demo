@@ -1,14 +1,37 @@
 
 #!/bin/bash
-set -e
+set -Ee
 
-echo "Cleaning up stale display processes and locks..."
+cleanup() {
+    echo ""
+    echo "Cleaning up display processes..."
 
-# Stop any leftover display processes.
-pkill -x Xvfb 2>/dev/null || true
+    pkill -x websockify 2>/dev/null || true
+    pkill -x x11vnc 2>/dev/null || true
+    pkill -x Xvfb 2>/dev/null || true
+
+    sleep 1
+
+    rm -f /tmp/.X99-lock
+    rm -f /tmp/.X11-unix/X99
+
+    echo "Cleanup completed."
+}
+
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+echo "Checking for stale display processes..."
+
+# This container owns display :99. Stop any leftover processes
+# from a previous run before starting a new display.
+pkill -x websockify 2>/dev/null || true
 pkill -x x11vnc 2>/dev/null || true
+pkill -x Xvfb 2>/dev/null || true
 
-# Remove stale X display socket and lock.
+sleep 1
+
 rm -f /tmp/.X99-lock
 rm -f /tmp/.X11-unix/X99
 
@@ -21,7 +44,6 @@ export DISPLAY=:99
 
 sleep 2
 
-# Ensure Xvfb actually started.
 if ! kill -0 "$XVFB_PID" 2>/dev/null; then
     echo "ERROR: Xvfb failed to start."
     exit 1
@@ -38,6 +60,20 @@ websockify --web=/usr/share/novnc 6080 localhost:5900 &
 
 sleep 2
 
-echo "Starting ERPNext automation..."
+echo ""
+echo "noVNC available at http://localhost:6080"
+echo "Starting Timesheet Automation..."
+echo ""
 
-python app/main.py
+set +e
+python -u app/run_automation.py
+STATUS=$?
+set -e
+
+echo ""
+echo "Automation finished with exit code: $STATUS"
+echo "Display remains available until you stop the container."
+
+while true; do
+    sleep 3600
+done

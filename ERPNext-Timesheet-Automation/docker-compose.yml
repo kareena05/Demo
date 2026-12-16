@@ -2,21 +2,16 @@
 services:
   timesheet-automation:
     build: .
-
     container_name: erpnext-timesheet-automation
-
     ports:
       - "127.0.0.1:6080:6080"
-
     volumes:
       - ./app:/automation/app
       - ./data:/automation/data
       - ./browser-data:/automation/browser-data
       - ./logs:/automation/logs
-
     environment:
       - HEADLESS=false
-
     stdin_open: true
     tty: true
     init: true

@@ -8,61 +8,72 @@ APP_DIR = BASE_DIR / "app"
 
 
 def run_step(title, script):
-    print("\n" + "=" * 60)
-    print(title)
-    print("=" * 60)
+    print("\n" + "=" * 65, flush=True)
+    print(title, flush=True)
+    print("=" * 65, flush=True)
 
     result = subprocess.run(
-        [sys.executable, str(APP_DIR / script)],
+        [sys.executable, "-u", str(APP_DIR / script)],
         cwd=str(BASE_DIR)
     )
 
     if result.returncode != 0:
-        print(f"\nFAILED: {title}")
-        print("Automation stopped. No further steps will run.")
+        print(f"\nFAILED: {title}", flush=True)
+        print("The workflow has stopped.", flush=True)
         sys.exit(result.returncode)
+
+    print(f"\nCOMPLETED: {title}", flush=True)
+
+
+def get_confirmation():
+    print("\n" + "=" * 65, flush=True)
+    print("PREVIEW REVIEW REQUIRED", flush=True)
+    print("Review the preview above.", flush=True)
+    print("=" * 65, flush=True)
+
+    while True:
+        answer = input(
+            "\nDo you want to create Draft Timesheets? (y/n): "
+        ).strip().lower()
+
+        if answer in ("y", "yes"):
+            return True
+
+        if answer in ("n", "no"):
+            return False
+
+        print("Invalid input. Please enter y or n.", flush=True)
 
 
 def main():
-    print("\nERPNext TIMESHEET AUTOMATION")
-    print("=" * 60)
+    print("\nERPNext TIMESHEET AUTOMATION", flush=True)
 
-    # 1. Download latest Excel
     run_step(
-        "STEP 1: Downloading Excel from SharePoint",
+        "STEP 1: Checking ERPNext and SharePoint login sessions",
+        "ensure_sessions.py"
+    )
+
+    run_step(
+        "STEP 2: Downloading Excel from SharePoint",
         "download_sharepoint.py"
     )
 
-    # 2. Prepare and preview Timesheets
     run_step(
-        "STEP 2: Preparing Timesheet Preview",
+        "STEP 3: Preparing Timesheet Preview",
         "prepare_timesheets.py"
     )
 
-    # 3. Ask for confirmation
-    print("\n" + "=" * 60)
-    print("PREVIEW COMPLETED")
-    print("=" * 60)
-
-    confirmation = input(
-        "\nHave you reviewed the preview and want to create "
-        "Draft Timesheets? (yes/no): "
-    ).strip().lower()
-
-    if confirmation not in ("yes", "y"):
-        print("\nCreation cancelled. No Timesheets were created.")
+    if not get_confirmation():
+        print("\nCancelled. No Timesheets were created.", flush=True)
         return
 
-    # 4. Create and verify Draft Timesheets
     run_step(
-        "STEP 3: Creating Draft Timesheets",
+        "STEP 4: Creating Draft Timesheets",
         "create_timesheets.py"
     )
 
-    print("\n" + "=" * 60)
-    print("AUTOMATION COMPLETED SUCCESSFULLY")
-    print("Please verify and manually submit Timesheets in ERPNext.")
-    print("=" * 60)
+    print("\nWORKFLOW COMPLETED", flush=True)
+    print("Timesheets are Draft only. Submit them manually.", flush=True)
 
 
 if __name__ == "__main__":

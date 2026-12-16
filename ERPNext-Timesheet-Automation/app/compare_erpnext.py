@@ -150,6 +150,19 @@ def fetch_all(context, doctype, fields, filters=None):
             params=params
         )
 
+        
+        if response.status == 403:
+            raise RuntimeError(
+                f"\nERPNext returned HTTP 403 while reading {doctype}.\n"
+                "The login check was completed before this request.\n"
+                "This usually means the logged-in ERPNext account does not "
+                f"have Read permission for the {doctype} DocType, or its "
+                "user permissions restrict access.\n\n"
+                "Please ask your ERPNext administrator to check the account's "
+                f"Read permission and User Permissions for {doctype}.\n"
+                "The automation has stopped without creating Timesheets."
+            )
+
         if response.status != 200:
             raise RuntimeError(
                 f"{doctype} API failed: HTTP {response.status} "
